@@ -6,14 +6,12 @@ export default function SkillsPage() {
     {
       title: "Programming Languages",
       icon: <Code2 className="text-pink-accent" />,
-      items: ["Python", "SQL", "PHP", "Golang", "C++", "JavaScript", "TypeScript"],
-      color: "bg-pink-soft/10"
+      items: ["Python", "SQL", "PHP", "Golang", "C++", "JavaScript", "TypeScript"]
     },
     {
       title: "Backend & Frameworks",
       icon: <Server className="text-pink-accent" />,
-      items: ["Laravel", "FastAPI", "Express", "Node.js", "PostgreSQL", "Redis"],
-      color: "bg-pink-soft/10"
+      items: ["Laravel", "FastAPI", "Express", "Node.js", "PostgreSQL", "Redis"]
     },
     {
       title: "AI & Machine Learning",
@@ -29,35 +27,31 @@ export default function SkillsPage() {
         "Scikit-learn",
         "XGBoost / LightGBM",
         "Explainable AI (SHAP)"
-      ],
-      color: "bg-pink-accent/10"
+      ]
     },
     {
       title: "Infrastructure & Deployment",
       icon: <Cloud className="text-pink-accent" />,
-      items: ["GCP", "Docker", "Jenkins", "GitHub Actions", "Kubernetes"],
-      color: "bg-pink-soft/10"
+      items: ["GCP", "Docker", "Jenkins", "GitHub Actions", "Kubernetes"]
     }
   ];
 
   return (
     <section className="py-14 md:py-20">
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="mb-12"
         >
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">
-            <span className="text-pink-accent">Skills</span>
-          </h1>
+          <h1 className="text-4xl md:text-5xl font-bold mb-6">Skills</h1>
           <p className="text-xl text-ink/75 max-w-2xl">
            Tools and technologies used across AI, machine learning, and data projects.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 gap-5">
           {skillGroups.map((group, idx) => (
             <motion.div
               key={group.title}
@@ -65,10 +59,10 @@ export default function SkillsPage() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
               viewport={{ once: true }}
-              className={`p-10 rounded-2xl border border-pink-soft/20 ${group.color} transition-all hover:shadow-xl hover:shadow-pink-accent/5 group`}
+              className={`glass p-6 md:p-9 rounded-3xl`}
             >
               <div className="flex items-center gap-4 mb-8">
-                <div className="p-4 bg-white rounded-2xl shadow-sm group-hover:scale-110 transition-transform">
+                <div className="p-4 glass-chip rounded-2xl">
                   {group.icon}
                 </div>
                 <h3 className="text-2xl font-bold text-ink">
@@ -80,7 +74,7 @@ export default function SkillsPage() {
                 {group.items.map((item) => (
                   <span
                     key={item}
-                    className="px-5 py-2.5 text-sm font-medium rounded-xl bg-white text-ink/80 border border-pink-soft/10 shadow-sm hover:border-pink-accent/30 hover:text-pink-accent transition-all cursor-default"
+                    className="glass-chip px-4 py-2 text-sm font-medium rounded-xl"
                   >
                     {item}
                   </span>
@@ -96,19 +90,19 @@ export default function SkillsPage() {
           whileInView={{ opacity: 1 }}
           transition={{ duration: 1 }}
           viewport={{ once: true }}
-          className="mt-32 pt-20 border-t border-pink-soft/20"
+          className="mt-20"
         >
           <div className="flex items-center gap-4 mb-12">
             <Award className="text-pink-accent" size={32} />
             <h2 className="text-4xl font-bold">Achievements</h2>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-5">
             {[
               {
-                title: "ICEB 2026 Conference Paper",
-                desc: "Co-author and presenter of \"Prioritising Service Attributes in Price-Regulated Retail Pharmacies: Evidence from Indonesia\".",
-                image: "/images/projects/pharmacy.svg"
+                title: "Paper Presenter, ICEB 2026",
+                desc: "10th International Conference on Economics and Business, Universitas Airlangga, 12 November 2026. Co-author of \"Prioritising Service Attributes in a Price-Regulated Retail Pharmacy Market: Attribute-Level Quality and Service Recovery Across Three Digital Channels in Indonesia\".",
+                image: "/images/achievements/iceb-2026.jpg"
               },
               {
                 title: "Conference & Academic Achievements",
@@ -121,9 +115,8 @@ export default function SkillsPage() {
                 image: "/images/achievements/dicoding.png"
               }
             ].map((achievement, idx) => (
-              <div key={idx} className="p-8 bg-white rounded-2xl border border-pink-soft/10 shadow-sm hover:shadow-md transition-shadow">
+              <div key={idx} className="glass p-5 md:p-6 rounded-3xl">
                 <img src={achievement.image} alt={achievement.title} loading="lazy" className="rounded-xl mb-4 w-full aspect-[4/3] object-contain" />
-                <p className="text-pink-accent font-mono text-xs uppercase tracking-widest mb-4"></p>
                 <h4 className="text-xl font-bold mb-3">{achievement.title}</h4>
                 <p className="text-ink/75">{achievement.desc}</p>
               </div>

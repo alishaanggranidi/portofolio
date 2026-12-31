@@ -3,7 +3,7 @@ import { Github, Linkedin, Mail, Instagram} from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="mt-24 bg-[#FBF4F8] border-t border-[#E3B7CF]/40">
+    <footer className="mt-24 bg-white/45 border-t border-white/80">
       <div className="px-6 md:px-16 lg:px-24 py-12 grid md:grid-cols-3 gap-8 text-sm">
 
         {/* Left */}
@@ -11,7 +11,7 @@ export default function Footer() {
           <h3 className="font-semibold text-base">
             Alisha Anggranidi Salsabila
           </h3>
-          <p className="mt-2 text-gray-600">
+          <p className="mt-2 text-ink/75">
             Building thoughtful and scalable AI systems
           </p>
         </div>
@@ -23,6 +23,7 @@ export default function Footer() {
             <li><Link to="/">Home</Link></li>
             <li><Link to="/projects">Projects</Link></li>
             <li><Link to="/experience">Experience</Link></li>
+            <li><Link to="/ask-ai">Ask AI</Link></li>
             <li><Link to="/contact">Contact</Link></li>
           </ul>
         </div>
@@ -33,28 +34,32 @@ export default function Footer() {
           <div className="flex items-center gap-4">
             <a
               href="https://github.com/alishaanggranidi"
+              aria-label="GitHub"
               target="_blank"
-              className="hover:text-[#B83280]"
+              className="hover:text-[#B5175A]"
             >
               <Github size={20} />
             </a>
             <a
               href="https://linkedin.com/in/alishaanggranidi"
+              aria-label="LinkedIn"
               target="_blank"
-              className="hover:text-[#B83280]"
+              className="hover:text-[#B5175A]"
             >
               <Linkedin size={20} />
             </a>
             <a
               href="mailto:anggranidi@gmail.com"
-              className="hover:text-[#B83280]"
+              aria-label="Email"
+              className="hover:text-[#B5175A]"
             >
               <Mail size={20} />
             </a>
             <a
               href="https://instagram.com/anggranidi"
+              aria-label="Instagram"
               target="_blank"
-              className="hover:text-[#B83280]"
+              className="hover:text-[#B5175A]"
             >
               <Instagram size={20} />
             </a>
@@ -62,7 +67,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="text-center text-xs text-gray-500 py-6 border-t border-[#E3B7CF]/30">
+      <div className="text-center text-xs text-ink/70 py-6 border-t border-white/80">
         © {new Date().getFullYear()} Designed & developed by Alisha with React and Tailwind CSS 
       </div>
     </footer>

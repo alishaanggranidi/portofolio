@@ -59,6 +59,7 @@ const leadership: Entry[] = [
 ];
 
 const events: Entry[] = [
+  { title: "Paper Presenter, 10th International Conference on Economics and Business (ICEB)", org: "Universitas Airlangga", period: "12 Nov 2026" },
   { title: "Liaison Officer and Division Secretary, FORTRAN", org: "Informatics orientation, HMIF", period: "Jul 2024 – Dec 2024" },
   { title: "Event Planner, National Seminar on the Political Economy of Media", org: "Telkom University", period: "Sep 2023 – Oct 2023" },
   { title: "Committee, Homecoming Roadshow", org: "UKM Samalowa Telkom University", period: "2023 and 2024" },
@@ -69,9 +70,9 @@ const events: Entry[] = [
 function Section({ title, entries }: { title: string; entries: Entry[] }) {
   return (
     <section className="mb-16">
-      <h2 className="text-2xl md:text-3xl font-bold mb-2">{title}</h2>
+      <h2 className="text-2xl md:text-3xl font-bold mb-5">{title}</h2>
       {entries.map((entry) => (
-        <article key={entry.title} className="grid md:grid-cols-[190px_1fr] gap-x-8 gap-y-1 py-6 border-b border-pink-soft/50">
+        <article key={entry.title} className="grid md:grid-cols-[190px_1fr] gap-x-8 gap-y-1 glass rounded-3xl p-6 md:p-7 mb-4">
           <p className="text-sm font-medium text-ink/65 md:pt-1">{entry.period}</p>
           <div>
             <h3 className="text-lg font-bold">{entry.title}</h3>

@@ -8,36 +8,32 @@ const highlights = [
     title: "AI Development",
     description:
       "RAG systems, agent orchestration, LLM integration, and automation workflows",
-    icon: Brain,
-    color: "bg-pink-soft/10"
+    icon: Brain
   },
   {
     title: "Machine Learning",
     description:
       "Medical AI, NLP, computer vision, structured validation, and model evaluation",
-    icon: Database,
-    color: "bg-pink-accent/10"
+    icon: Database
   },
   {
     title: "Backend Engineering",
     description:
       "API design, backend services, and database architecture using Python-based frameworks",
-    icon: Server,
-    color: "bg-pink-soft/10"
+    icon: Server
   },
   {
     title: "Deployment",
     description:
       "Docker containerization and cloud deployment experimentation",
-    icon: Cloud,
-    color: "bg-pink-soft/10"
+    icon: Cloud
   },
 ];
 
 export default function Highlights() {
   return (
     <section className="py-14 md:py-20">
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         {/* Section Title */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
@@ -54,7 +50,7 @@ export default function Highlights() {
         </motion.div>
 
         {/* Cards */}
-        <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-8">
+        <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-5">
           {highlights.map((item, index) => {
             const Icon = item.icon;
 
@@ -65,13 +61,13 @@ export default function Highlights() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className={`group p-10 rounded-2xl border border-pink-soft/10 ${item.color} transition-all hover:shadow-2xl hover:shadow-pink-accent/5`}
+                className="glass p-7 rounded-3xl"
               >
-                <div className="w-16 h-16 flex items-center justify-center rounded-2xl bg-white shadow-sm text-pink-accent mb-8 group-hover:scale-110 transition-transform">
+                <div className="w-14 h-14 flex items-center justify-center rounded-2xl glass-chip text-pink-accent mb-6">
                   <Icon size={28} />
                 </div>
 
-                <h3 className="text-2xl font-bold mb-4 text-ink">
+                <h3 className="text-xl font-bold mb-3 text-ink">
                   {item.title}
                 </h3>
 

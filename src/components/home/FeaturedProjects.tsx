@@ -11,10 +11,10 @@ export default function FeaturedProjects() {
           All projects <ArrowRight size={18} />
         </Link>
       </div>
-      <div className="grid md:grid-cols-2 gap-x-8 gap-y-12">
+      <div className="grid md:grid-cols-2 gap-5 md:gap-7">
         {projects.slice(0, 4).map((project) => (
-          <Link key={project.slug} to={`/projects/${project.slug}`} className="group">
-            <img src={project.image} alt="" className="w-full aspect-[16/10] object-cover rounded-2xl border border-pink-soft/50" />
+          <Link key={project.slug} to={`/projects/${project.slug}`} className="group glass hover-lift rounded-3xl p-4 md:p-5">
+            <img src={project.image} alt="" className="w-full aspect-[16/10] object-cover rounded-2xl" />
             <h3 className="mt-5 text-xl font-bold group-hover:text-pink-accent transition-colors">{project.title}</h3>
             {project.role && <p className="mt-1 text-sm font-medium text-pink-accent">{project.role}</p>}
             <p className="mt-2 text-ink/75 leading-relaxed line-clamp-3">{project.description}</p>

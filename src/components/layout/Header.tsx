@@ -1,145 +1,68 @@
-"use client";
-
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
+
+const links = [
+  { name: "Projects", href: "/projects" },
+  { name: "Experience", href: "/experience" },
+  { name: "Education", href: "/education" },
+  { name: "Skills", href: "/skills" },
+  { name: "Ask AI", href: "/ask-ai" },
+  { name: "Contact", href: "/contact" },
+];
+const CV = "/pdf/Alisha_Anggranidi_Salsabila_CV.pdf";
 
 export default function Header() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const location = useLocation();
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const navLinks = [
-    { name: "Projects", href: "/projects" },
-    { name: "Skills", href: "/skills" },
-    { name: "Education", href: "/education" },
-    { name: "Experience", href: "/experience" },
-    { name: "Contact", href: "/contact" },
-  ];
+  useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <header 
-      className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled 
-          ? "bg-cream/80 backdrop-blur-lg border-b border-pink-soft/20 py-3" 
-          : "bg-transparent py-5"
-      }`}
-    >
-      <div className="flex items-center justify-between px-6 md:px-16 lg:px-24">
-        {/* Logo */}
-        <Link to="/" className="text-lg font-bold text-ink hover:text-pink-accent transition-colors group">
-          Alisha Anggranidi
-        </Link>
+    <header className="sticky top-3 z-50 mx-3 md:mx-8 lg:mx-16">
+      <div className="glass glass-bar rounded-2xl">
+        <div className="flex items-center justify-between pl-5 pr-2.5 py-2.5">
+          <Link to="/" className="font-bold hover:text-pink-accent transition-colors">Alisha Anggranidi</Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => {
-            const isActive = location.pathname === link.href;
-            return (
-              <Link
-                key={link.name}
-                to={link.href}
-                className={`text-sm font-medium transition-all duration-200 relative group ${
-                  isActive ? "text-pink-accent" : "text-ink/80 hover:text-pink-accent"
-                }`}
-              >
-                {link.name}
-                {isActive && (
-                  <motion.div 
-                    layoutId="activeNav"
-                    className="absolute -bottom-1 left-0 right-0 h-0.5 bg-pink-accent rounded-full"
-                  />
-                )}
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Main">
+            {links.map(({ name, href }) => {
+              const active = pathname.startsWith(href);
+              return (
+                <Link key={href} to={href} aria-current={active ? "page" : undefined}
+                  className={`px-3.5 py-2 rounded-xl text-sm font-medium transition-colors ${
+                    active ? "bg-white/85 text-pink-accent" : "text-ink/80 hover:text-pink-accent"
+                  }`}>
+                  {name}
+                </Link>
+              );
+            })}
+            <a href={CV} target="_blank" rel="noopener noreferrer"
+              className="ml-2 rounded-xl bg-pink-accent text-white px-4 py-2.5 text-sm font-semibold hover:bg-ink transition-colors">
+              Download CV
+            </a>
+          </nav>
+
+          <button type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}
+            onClick={() => setOpen(!open)} className="lg:hidden p-2.5">
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
+
+        {open && (
+          <nav className="lg:hidden border-t border-white/80 bg-white/70 rounded-b-2xl p-3" aria-label="Main">
+            {links.map(({ name, href }) => (
+              <Link key={href} to={href} onClick={() => setOpen(false)}
+                className={`block px-3 py-3 rounded-xl font-semibold ${pathname.startsWith(href) ? "text-pink-accent" : ""}`}>
+                {name}
               </Link>
-            );
-          })}
-
-          <a
-            href="/pdf/Alisha_Anggranidi_Salsabila_CV.pdf"
-            target="_blank"
-            className="bg-pink-accent text-white px-5 py-2.5 rounded-2xl text-sm font-medium hover:shadow-lg hover:shadow-pink-accent/20 transition-all active:scale-95"
-          >
-            Download CV
-          </a>
-        </nav>
-
-        {/* Mobile Button */}
-        <button
-          aria-label="Menu"
-          className="md:hidden p-2 text-ink/80 hover:text-pink-accent transition-colors"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </div>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div 
-            initial={{ opacity: 0, x: "100%" }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: "100%" }}
-            transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed inset-0 z-[60] bg-cream md:hidden flex flex-col"
-          >
-            <div className="flex items-center justify-between px-6 py-5 border-b border-pink-soft/10">
-              <Link to="/" onClick={() => setIsOpen(false)} className="text-lg font-bold text-ink">
-                Alisha Anggranidi
-              </Link>
-              <button 
-                onClick={() => setIsOpen(false)}
-                className="p-2 text-ink/80 hover:text-pink-accent transition-colors"
-              >
-                <X size={24} />
-              </button>
-            </div>
-
-            <div className="flex-1 flex flex-col justify-center px-10 space-y-8">
-              {navLinks.map((link, idx) => {
-                const isActive = location.pathname === link.href;
-                return (
-                  <motion.div
-                    key={link.name}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.1 }}
-                  >
-                    <Link
-                      to={link.href}
-                      onClick={() => setIsOpen(false)}
-                      className={`text-4xl font-bold transition-colors ${
-                        isActive ? "text-pink-accent" : "text-ink/80"
-                      }`}
-                    >
-                      {link.name}
-                    </Link>
-                  </motion.div>
-                );
-              })}
-            </div>
-
-            <div className="p-10 border-t border-pink-soft/10">
-              <a
-                href="/pdf/Alisha_Anggranidi_Salsabila_CV.pdf"
-                target="_blank"
-                className="block bg-pink-accent text-white px-6 py-4 rounded-2xl text-center font-bold shadow-xl shadow-pink-accent/20"
-              >
-                Download CV
-              </a>
-            </div>
-          </motion.div>
+            ))}
+            <a href={CV} target="_blank" rel="noopener noreferrer"
+              className="mt-2 block text-center rounded-xl bg-pink-accent text-white px-4 py-3 font-semibold">
+              Download CV
+            </a>
+          </nav>
         )}
-      </AnimatePresence>
+      </div>
     </header>
   );
 }

@@ -3,7 +3,7 @@ import { Mail, Linkedin, Github, Send } from 'lucide-react';
 
 export default function Contact() {
   return (
-    <div className="pt-32 pb-24 space-y-16">
+    <div className="pt-16 pb-12 space-y-16">
       <div className="text-center space-y-4 max-w-2xl mx-auto">
         <h1 className="text-5xl font-bold">Get In Touch</h1>
         <p className="text-ink/75">
@@ -28,7 +28,7 @@ export default function Contact() {
           <div className="space-y-6">
             <a 
               href="mailto:anggranidi@gmail.com"
-              className="flex items-center gap-6 p-6 glass-card rounded-2xl hover-lift group"
+              className="flex items-center gap-6 p-6 glass rounded-2xl hover-lift group"
             >
               <div className="w-12 h-12 shrink-0 rounded-full bg-pink-soft/30 flex items-center justify-center text-pink-accent group-hover:bg-pink-accent group-hover:text-white transition-all">
                 <Mail size={24} />
@@ -43,7 +43,7 @@ export default function Contact() {
               href="https://linkedin.com/in/alishaanggranidi"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-6 p-6 glass-card rounded-2xl hover-lift group"
+              className="flex items-center gap-6 p-6 glass rounded-2xl hover-lift group"
             >
               <div className="w-12 h-12 shrink-0 rounded-full bg-pink-soft/30 flex items-center justify-center text-pink-accent group-hover:bg-pink-accent group-hover:text-white transition-all">
                 <Linkedin size={24} />
@@ -58,7 +58,7 @@ export default function Contact() {
               href="https://github.com/alishaanggranidi"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-6 p-6 glass-card rounded-2xl hover-lift group"
+              className="flex items-center gap-6 p-6 glass rounded-2xl hover-lift group"
             >
               <div className="w-12 h-12 shrink-0 rounded-full bg-pink-soft/30 flex items-center justify-center text-pink-accent group-hover:bg-pink-accent group-hover:text-white transition-all">
                 <Github size={24} />
@@ -76,7 +76,7 @@ export default function Contact() {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.2 }}
-          className="self-start glass-card p-6 sm:p-10 rounded-2xl space-y-8 shadow-xl border-pink-soft/20"
+          className="self-start glass p-6 sm:p-10 rounded-2xl space-y-8"
         >
           <h2 className="text-2xl font-bold">Send a Message</h2>
           <p className="text-ink/80 leading-relaxed">

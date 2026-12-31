@@ -16,7 +16,7 @@ export default function ProjectDetail() {
         <h1 className="text-3xl font-bold">Project not available</h1>
         <button 
           onClick={() => navigate('/projects')}
-          className="bg-[#B83280] text-white px-6 py-2 rounded-xl"
+          className="bg-[#B5175A] text-white px-6 py-2 rounded-xl"
         >
           All Projects
         </button>
@@ -29,14 +29,14 @@ export default function ProjectDetail() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6 }}
-      className="py-14 md:py-20"
+      className="py-8 md:py-14"
     >
-      <div className="max-w-4xl mx-auto">
+      <div className="glass rounded-3xl p-5 md:p-10 max-w-4xl mx-auto">
 
         {/* Back */}
         <Link
           to="/projects"
-          className="inline-flex items-center gap-2 text-sm mb-10 hover:text-[#B83280]"
+          className="inline-flex items-center gap-2 text-sm mb-10 hover:text-[#B5175A]"
         >
           <ArrowLeft size={16} />
           All Projects
@@ -47,7 +47,7 @@ export default function ProjectDetail() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="relative w-full aspect-[16/10] md:aspect-auto md:h-[400px] rounded-2xl overflow-hidden mb-10 shadow-sm"
+          className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden mb-10 shadow-sm"
         >
           <img
             src={project.image}
@@ -57,26 +57,26 @@ export default function ProjectDetail() {
           />
         </motion.div>
 
-        <h1 className="text-4xl font-semibold mb-4">
+        <h1 className="text-3xl md:text-4xl font-bold mb-4">
           {project.title}
         </h1>
 
-        <span className="inline-block mb-6 text-xs px-4 py-1 rounded-full bg-[#E3B7CF]/20 text-[#B83280]">
+        <span className="inline-block mb-6 text-xs px-4 py-1 rounded-full glass-chip text-[#B5175A]">
           {project.category}
         </span>
 
-        <p className="text-lg text-gray-600 mb-10 leading-relaxed">
+        <p className="text-lg text-ink/80 mb-10 leading-relaxed">
           {project.description}
         </p>
 
         {project.role && (
-          <p className="text-sm text-gray-500 mb-8">
+          <p className="text-sm text-ink/70 mb-8">
             <span className="font-semibold text-ink">Role:</span> {project.role}
           </p>
         )}
 
         {project.highlights && (
-          <ul className="list-disc pl-5 space-y-3 text-gray-600 leading-relaxed mb-12 marker:text-pink-accent">
+          <ul className="list-disc pl-5 space-y-3 text-ink/80 leading-relaxed mb-12 marker:text-pink-accent">
             {project.highlights.map((item) => (
               <li key={item}>{item}</li>
             ))}
@@ -89,7 +89,7 @@ export default function ProjectDetail() {
             <a
               href={project.github}
               target="_blank"
-              className="inline-flex items-center gap-2 bg-[#B83280] text-white px-6 py-3 rounded-2xl hover:opacity-90 transition"
+              className="inline-flex items-center gap-2 bg-[#B5175A] text-white px-6 py-3 rounded-2xl hover:opacity-90 transition"
             >
               <Github size={18} />
               Source Code
@@ -100,7 +100,7 @@ export default function ProjectDetail() {
             <a
               href={project.demo}
               target="_blank"
-              className="inline-flex items-center gap-2 border border-[#B83280] text-[#B83280] px-6 py-3 rounded-2xl hover:bg-[#B83280] hover:text-white transition"
+              className="inline-flex items-center gap-2 border border-[#B5175A] text-[#B5175A] px-6 py-3 rounded-2xl hover:bg-[#B5175A] hover:text-white transition"
             >
               <ExternalLink size={18} />
               View Demo
@@ -115,7 +115,7 @@ export default function ProjectDetail() {
             {project.tech.map((tech, index) => (
               <span
                 key={index}
-                className="text-sm px-4 py-2 rounded-full bg-[#E3B7CF]/20 text-[#B83280]"
+                className="text-sm px-4 py-2 rounded-full glass-chip text-[#B5175A]"
               >
                 {tech}
               </span>
@@ -137,7 +137,7 @@ function Section({ title, content }: { title: string; content: string }) {
       viewport={{ once: true }}
     >
       <h2 className="text-2xl font-semibold mb-4">{title}</h2>
-      <p className="text-gray-600 leading-relaxed">{content}</p>
+      <p className="text-ink/80 leading-relaxed">{content}</p>
     </motion.div>
   );
 }

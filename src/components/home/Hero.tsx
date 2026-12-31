@@ -1,4 +1,5 @@
-import { Download, Github, Linkedin, Mail } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Download, Github, Linkedin, Mail, Sparkles } from "lucide-react";
 
 const facts = [
   { value: "3.80", label: "GPA, Bachelor of Informatics, Cum Laude" },
@@ -15,7 +16,7 @@ const socials = [
 
 export default function Hero() {
   return (
-    <section className="max-w-6xl mx-auto pt-8 md:pt-16">
+    <section className="max-w-6xl mx-auto pt-12 md:pt-20">
       <div className="grid md:grid-cols-[1fr_340px] gap-10 md:gap-16 items-center">
         <div>
           <p className="text-pink-accent font-semibold mb-4">AI Engineer at Megavision, Master's student at ITS</p>
@@ -33,7 +34,7 @@ export default function Hero() {
               <Download size={18} /> Download CV
             </a>
             <a href="/pdf/Alisha_Anggranidi_Salsabila_Portofolio.pdf" target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center px-6 py-3 rounded-xl font-semibold border border-ink/20 hover:border-pink-accent hover:text-pink-accent transition-colors">
+              className="glass-chip inline-flex items-center px-6 py-3 rounded-xl font-semibold hover:text-pink-accent transition-colors">
               Portfolio PDF
             </a>
             <div className="flex gap-1">
@@ -46,13 +47,19 @@ export default function Hero() {
             </div>
           </div>
         </div>
-        <img src="/images/profile.jpeg" alt="Alisha Anggranidi Salsabila"
-          className="w-full max-w-[340px] aspect-[4/5] object-cover rounded-2xl" />
+        <div className="glass relative rounded-3xl p-3 w-full max-w-[340px]">
+          <img src="/images/profile.jpeg" alt="Alisha Anggranidi Salsabila"
+            className="w-full aspect-[4/5] object-cover rounded-2xl" />
+          <Link to="/ask-ai"
+            className="absolute left-6 right-6 bottom-6 bg-white/80 backdrop-blur-md border border-white flex items-center justify-center gap-2 rounded-xl px-4 py-3 font-semibold hover:text-pink-accent transition-colors">
+            <Sparkles size={18} className="text-pink-accent" /> Ask AI about me
+          </Link>
+        </div>
       </div>
 
-      <dl className="mt-14 md:mt-20 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
+      <dl className="mt-14 md:mt-20 grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
         {facts.map((fact) => (
-          <div key={fact.value} className="border-t-2 border-pink-accent pt-4 flex flex-col">
+          <div key={fact.value} className="glass rounded-2xl p-4 md:p-6 flex flex-col">
             <dt className="order-2 mt-1 text-sm text-ink/75">{fact.label}</dt>
             <dd className="text-xl md:text-2xl font-bold">{fact.value}</dd>
           </div>

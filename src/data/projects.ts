@@ -22,6 +22,7 @@ export const projects: Project[] = [
     "ICEB 2026 conference paper that measures pharmacy service quality in Indonesia from 27,484 cleaned reviews on Google Maps, Shopee, and Google Play, using aspect-based sentiment analysis across ten service attributes.",
     role: "Co-author and presenter, with Arrief Chandra Setiawan (Universitas Airlangga)",
     highlights: [
+      "Presented at the 10th International Conference on Economics and Business (ICEB), Universitas Airlangga, on 12 November 2026.",
       "Labelled 4,100 reviews on ten attributes and three sentiment classes.",
       "Compared SVM, IndoBERTweet, and mDeBERTa-v3 to validate the labels; the best attribute micro F1 was 0.96 against single-annotator labels.",
       "Found that medicine, staff, time, and price are the attributes to improve first.",
@@ -34,7 +35,7 @@ export const projects: Project[] = [
       "SVM",
       "Aspect-Based Sentiment Analysis"
     ],
-    image: "/images/projects/pharmacy.svg",
+    image: "/images/projects/pharmacy.jpg",
   },
   {
     title: "Student Dropout Prediction",
@@ -57,7 +58,7 @@ export const projects: Project[] = [
       "SHAP",
       "DiCE"
     ],
-    image: "/images/projects/dropout.svg",
+    image: "/images/projects/dropout.jpg",
   },
   {
     title: "Obfuscation-Resistant SMS Spam Detection",
@@ -81,7 +82,7 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/alishaanggranidi/final_project_sms_streamlit",
     demo: "https://deteksi-spam-sms-klp2.streamlit.app/",
-    image: "/images/projects/sms.svg",
+    image: "/images/projects/sms.jpg",
   },
   {
     title: "Explainable AI for Software Defect Prediction: A Systematic Review",
@@ -101,7 +102,7 @@ export const projects: Project[] = [
       "Snowballing",
       "Explainable AI"
     ],
-    image: "/images/projects/slr.svg",
+    image: "/images/projects/slr.jpg",
   },
 
   // 1

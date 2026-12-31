@@ -1,18 +1,13 @@
-import React from "react";
+import type { ReactNode } from "react";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="bg-[#FFFFFF] text-[#17171D] antialiased min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col">
+      <div className="backdrop" aria-hidden="true" />
       <Header />
-      <main className="flex-1 px-6 md:px-16 lg:px-24">
-        {children}
-      </main>
+      <main className="flex-1 px-5 md:px-12 lg:px-20">{children}</main>
       <Footer />
     </div>
   );
