@@ -4,17 +4,17 @@
 <style>
 @page{size:1280px 720px;margin:0}*{box-sizing:border-box}
 body{margin:0;font:400 20px/1.55 "Plus Jakarta Sans","Segoe UI",sans-serif;color:#3a3a45;-webkit-print-color-adjust:exact}
-a{color:#B83280;text-decoration:none;font-weight:600}p,ul{margin:0}
-.p{width:1280px;height:720px;padding:60px 76px;position:relative;overflow:hidden;break-after:page;background:#fff}.p:last-child{break-after:auto}
-.soft{background:#FBF4F8}h1{font-size:62px;line-height:1.08;letter-spacing:-1.6px;font-weight:800;color:#17171d;margin:0}
+a{color:#B5175A;text-decoration:none;font-weight:600}p,ul{margin:0}
+.p{width:1280px;height:720px;padding:60px 76px;position:relative;overflow:hidden;break-after:page;background:radial-gradient(620px 520px at 100% 0%,#FFE3EE,transparent),radial-gradient(560px 460px at 0% 100%,#FFEAF2,transparent),#fff}.p:last-child{break-after:auto}
+.soft{background:radial-gradient(760px 640px at 96% 4%,#FFC3D9,transparent),radial-gradient(700px 600px at 0% 100%,#FFCFE0,transparent),#FFF3F8}h1{font-size:62px;line-height:1.08;letter-spacing:-1.6px;font-weight:800;color:#17171d;margin:0}
 h2{font-size:42px;line-height:1.15;letter-spacing:-.8px;font-weight:800;color:#17171d;margin:0 0 10px}h3{font-size:22px;font-weight:700;color:#17171d;margin:0 0 3px}
-.lead{font-size:24px}.role{color:#B83280;font-weight:600;font-size:19px;margin-bottom:26px}.n{position:absolute;right:76px;bottom:28px;font-size:13px;color:#6a6a76}
-ul{padding-left:19px}li{margin:9px 0}li::marker{color:#B83280}
+.lead{font-size:24px}.role{color:#B5175A;font-weight:600;font-size:19px;margin-bottom:26px}.n{position:absolute;right:76px;bottom:28px;font-size:13px;color:#6a6a76}
+ul{padding-left:19px}li{margin:9px 0}li::marker{color:#B5175A}
 .g{display:grid;gap:44px}.two{grid-template-columns:1fr 1fr}.pr{grid-template-columns:580px 1fr;align-items:start;margin-top:8px}
-.fig{border:1px solid #EBDDE5;border-radius:16px;overflow:hidden;background:#fff}.fig img{display:block;width:100%}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px}.f{border-top:3px solid #B83280;padding-top:12px}.f b{display:block;font-size:36px;line-height:1.2;font-weight:800;color:#17171d}
+.fig{border:1px solid #F6D3E1;border-radius:16px;overflow:hidden;background:#fff}.fig img{display:block;width:100%}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px}.f{border-top:3px solid #B5175A;padding-top:12px}.f b{display:block;font-size:36px;line-height:1.2;font-weight:800;color:#17171d}
 .t{font-size:18px;color:#55555f;margin-top:16px}.t b{color:#17171d}.d{color:#6a6a76;font-size:17px}.x{margin-bottom:26px}.x p{font-size:19px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:26px}.c .fig{height:210px;margin-bottom:14px}.c .fig img{height:100%;object-fit:cover;object-position:top}.c p{font-size:17px;line-height:1.5}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:26px}.c .fig{height:176px;margin-bottom:14px;display:flex;align-items:center}.c .fig img{height:100%;object-fit:contain}.c p{font-size:17px;line-height:1.5}
 </style></head><body>
 <section class="p soft"><div class="g" style="grid-template-columns:1fr 380px;height:100%;align-items:center">
 <div><h1>Alisha Anggranidi Salsabila</h1><p class="lead" style="margin:22px 0 30px;max-width:600px">AI Engineer and Informatics graduate, Cum Laude. I turn data into decisions and explain technical work clearly.</p>
@@ -37,27 +37,30 @@ ul{padding-left:19px}li{margin:9px 0}li::marker{color:#B83280}
 <div class="g pr"><div class="fig"><img src="../public/images/projects/pharmacy.jpg"></div><div><p><b>Question.</b> When medicine prices are regulated, what should a pharmacy improve first?</p><ul>
 <li>Analysed 27,484 cleaned reviews from Google Maps, Shopee, and Google Play.</li><li>I labelled 4,100 reviews on ten service attributes, and we compared three models to validate the labels.</li><li>Medicine, staff, time, and price came out as the first priorities.</li><li>Google Play has the most replies but the smallest share of substantive ones.</li></ul><p class="t"><b>Tools:</b> Python, IndoBERTweet, mDeBERTa-v3, SVM</p></div></div><div class="n">4</div></section>
 
+<section class="p"><h2>Paper presenter at ICEB 2026</h2><div class="role">Certificate of Appreciation, Universitas Airlangga, 12 November 2026</div>
+<div class="g" style="grid-template-columns:680px 1fr;align-items:start"><div class="fig"><img src="../public/images/achievements/iceb-2026.jpg"></div><div><p><b>Event.</b> 10th International Conference on Economics and Business, held by the Department of Economics, Faculty of Economics and Business.</p><p style="margin-top:20px"><b>Paper.</b> Prioritising Service Attributes in a Price-Regulated Retail Pharmacy Market: Attribute-Level Quality and Service Recovery Across Three Digital Channels in Indonesia.</p></div></div><div class="n">5</div></section>
+
 <section class="p"><h2>Student dropout prediction</h2><div class="role">Research project at ITS. First author</div>
 <div class="g pr"><div class="fig"><img src="../public/images/projects/dropout.jpg"></div><div><p><b>Question.</b> Can we flag students at risk early, and trust the score we report?</p><ul>
-<li>Built an explainable ensemble on 4,424 student records.</li><li>Showed that balancing the data before splitting it inflates Macro-F1 from 0.71 to 0.84.</li><li>Over 10 runs, it matched a strong baseline on Macro-F1 with a small, significant AUC gain.</li><li>Made a dashboard prototype that explains each prediction to an advisor.</li></ul><p class="t"><b>Tools:</b> Python, XGBoost, LightGBM, PSO, SHAP, DiCE, Streamlit</p></div></div><div class="n">5</div></section>
+<li>Built an explainable ensemble on 4,424 student records.</li><li>Showed that balancing the data before splitting it inflates Macro-F1 from 0.71 to 0.84.</li><li>Over 10 runs, it matched a strong baseline on Macro-F1 with a small, significant AUC gain.</li><li>Made a dashboard prototype that explains each prediction to an advisor.</li></ul><p class="t"><b>Tools:</b> Python, XGBoost, LightGBM, PSO, SHAP, DiCE, Streamlit</p></div></div><div class="n">6</div></section>
 
 <section class="p"><h2>SMS spam detection that survives disguise</h2><div class="role">Course project at ITS. Main contributor, team of 4</div>
 <div class="g pr"><div class="fig"><img src="../public/images/projects/sms.jpg"></div><div><p><b>Question.</b> Does a spam filter still work when senders write "fr33" instead of "free"?</p><ul>
-<li>Compared 9 models and 3 baselines on 5,160 messages with nested cross validation.</li><li>The selected model reached F1 0.956 and lost at most 0.80 points on disguised messages.</li><li>Spam recall rose from 89.1% to 93.3% over the reference method.</li><li>Known limit: it needs retraining before use on a different dataset.</li></ul><p class="t"><b>Tools:</b> Python, Scikit-learn, Streamlit. <a href="https://github.com/alishaanggranidi/final_project_sms_streamlit">Source code</a></p></div></div><div class="n">6</div></section>
+<li>Compared 9 models and 3 baselines on 5,160 messages with nested cross validation.</li><li>The selected model reached F1 0.956 and lost at most 0.80 points on disguised messages.</li><li>Spam recall rose from 89.1% to 93.3% over the reference method.</li><li>Known limit: it needs retraining before use on a different dataset.</li></ul><p class="t"><b>Tools:</b> Python, Scikit-learn, Streamlit. <a href="https://github.com/alishaanggranidi/final_project_sms_streamlit">Source code</a></p></div></div><div class="n">7</div></section>
 
 <section class="p"><h2>Explainable AI for software defect prediction</h2><div class="role">Systematic review, course paper at ITS. Co-author, team of 4</div>
 <div class="g pr"><div class="fig"><img src="../public/images/projects/slr.jpg"></div><div><p><b>Question.</b> Many studies explain their predictions. Does anyone check the explanations?</p><ul>
-<li>Selected 268 primary studies from 455 records and scored them on five quality criteria.</li><li>SHAP (45 studies) and LIME (37) are the most used techniques.</li><li>Explanation quality is rarely measured on its own, and evidence that it helps testers is limited.</li></ul><p class="t"><b>Methods:</b> database search, backward and forward snowballing, PRISMA</p></div></div><div class="n">7</div></section>
+<li>Selected 268 primary studies from 455 records and scored them on five quality criteria.</li><li>SHAP (45 studies) and LIME (37) are the most used techniques.</li><li>Explanation quality is rarely measured on its own, and evidence that it helps testers is limited.</li></ul><p class="t"><b>Methods:</b> database search, backward and forward snowballing, PRISMA</p></div></div><div class="n">8</div></section>
 
 <section class="p"><h2>Breast cancer detection on mammograms</h2><div class="role">Undergraduate thesis, Telkom University</div>
 <div class="g pr"><div class="fig"><img src="../public/images/projects/breastcancer.svg"></div><div><p><b>Question.</b> How do we test a medical model fairly when one patient has several images?</p><ul>
-<li>Trained EfficientNetV2-B0 on INbreast: 410 images from 108 patients.</li><li>Split the data by patient, so that no patient appears in both training and test data.</li><li>Chose a compact model to keep computing cost low.</li></ul><p class="t"><b>Tools:</b> Python, TensorFlow, Scikit-learn. <a href="https://github.com/alishaanggranidi/ta">Source code</a></p></div></div><div class="n">8</div></section>
+<li>Trained EfficientNetV2-B0 on INbreast: 410 images from 108 patients.</li><li>Split the data by patient, so that no patient appears in both training and test data.</li><li>Chose a compact model to keep computing cost low.</li></ul><p class="t"><b>Tools:</b> Python, TensorFlow, Scikit-learn. <a href="https://github.com/alishaanggranidi/ta">Source code</a></p></div></div><div class="n">9</div></section>
 
 <section class="p"><h2>Selected earlier work</h2><p>More projects and source code are on <a href="https://alishaanggranidi.vercel.app/projects">my website</a>.</p><div class="cards">
 <div class="c"><div class="fig"><img src="IMG/aimaturity.jpg"></div><h3>AI maturity assessment</h3><p>Processed survey data and scored AI readiness across business units with the internship team.</p></div>
 <div class="c"><div class="fig"><img src="IMG/automation.jpg"></div><h3>Financial record automation</h3><p>Turns Telegram messages into structured financial records in Google Sheets with n8n.</p></div>
 <div class="c"><div class="fig"><img src="IMG/emolog.jpg"></div><h3>Emolog</h3><p>Journaling app that classifies mood from diary entries. I built the model. <a href="https://youtu.be/Eqh0h5OgEbU">Demo video</a></p></div>
-<div class="c"><div class="fig"><img src="IMG/etl.jpg"></div><h3>Web scraping and ETL</h3><p>Scrapes 50 pages, cleans the data, and loads it to CSV, Sheets, and PostgreSQL. <a href="https://github.com/alishaanggranidi/etl-pipeline">Source code</a></p></div></div><div class="n">9</div></section>
+<div class="c"><div class="fig"><img src="IMG/etl.jpg"></div><h3>Web scraping and ETL</h3><p>Scrapes 50 pages, cleans the data, and loads it to CSV, Sheets, and PostgreSQL. <a href="https://github.com/alishaanggranidi/etl-pipeline">Source code</a></p></div></div><div class="n">10</div></section>
 
 <section class="p soft"><div style="display:flex;flex-direction:column;justify-content:center;height:100%"><h1>Thank you</h1><p class="lead" style="margin:18px 0 26px">I would be glad to talk through any of this work.</p><p class="lead"><a href="mailto:anggranidi@gmail.com">anggranidi@gmail.com</a><br><a href="https://www.linkedin.com/in/alishaanggranidi/">linkedin.com/in/alishaanggranidi</a><br><a href="https://github.com/alishaanggranidi">github.com/alishaanggranidi</a></p></div></section>
 </body></html>
