@@ -14,21 +14,22 @@ export default function AboutSection() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl md:text-5xl font-serif font-bold text-ink">
-            About <span className="text-pink-accent italic">Me.</span>
+          <h2 className="text-4xl md:text-5xl font-bold text-ink">
+            About <span className="text-pink-accent">Me.</span>
           </h2>
 
-          <p className="mt-6 text-lg text-ink/60 leading-relaxed">
-            I focus on building applied AI systems with structured design and
-            practical implementation. My work combines machine learning,
-            retrieval based architectures, and backend to create
-            solutions that are not only intelligent, but reliable.
+          <p className="mt-6 text-lg text-ink/75 leading-relaxed">
+            I'm an AI Engineer at Megavision and a Master's student in
+            Informatics at Institut Teknologi Sepuluh Nopember (ITS). My work
+            combines machine learning, retrieval based architectures, and
+            backend integration to create solutions that are not only
+            intelligent, but reliable.
           </p>
 
-          <p className="mt-6 text-lg text-ink/60 leading-relaxed">
-            My interest lies in medical AI, RAG systems, and experimental model
-            evaluation with emphasis on scientific validation and deployment
-            readiness.
+          <p className="mt-6 text-lg text-ink/75 leading-relaxed">
+            My research interests are NLP, explainable AI, and medical AI, with an
+            emphasis on leakage-free evaluation and results that can be
+            reproduced.
           </p>
 
             {/* Social Media */}   
@@ -37,7 +38,7 @@ export default function AboutSection() {
               href="https://linkedin.com/in/alishaanggranidi"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-ink/50 hover:text-pink-accent transition"
+              className="text-ink/65 hover:text-pink-accent transition"
             >
               <Linkedin size={22} />
             </a>
@@ -46,13 +47,13 @@ export default function AboutSection() {
               href="https://github.com/alishaanggranidi"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-ink/50 hover:text-pink-accent transition"
+              className="text-ink/65 hover:text-pink-accent transition"
             >
               <Github size={22} />
             </a>
             <a
               href="mailto:anggranidi@gmail.com"
-              className="text-ink/50 hover:text-pink-accent transition"
+              className="text-ink/65 hover:text-pink-accent transition"
             >
               <Mail size={22} />
             </a>
@@ -60,7 +61,7 @@ export default function AboutSection() {
               href="https://instagram.com/anggranidi"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-ink/50 hover:text-pink-accent transition">        
+              className="text-ink/65 hover:text-pink-accent transition">        
               <Instagram size={22} />
             </a>
           </div>
@@ -74,7 +75,7 @@ export default function AboutSection() {
           viewport={{ once: true }}
           className="flex justify-end"
         >
-          <div className="relative w-72 h-72 md:w-80 md:h-80 rounded-3xl overflow-hidden shadow-xl border border-pink-soft/30">
+          <div className="relative w-72 h-72 md:w-80 md:h-80 rounded-2xl overflow-hidden shadow-xl border border-pink-soft/30">
             <img
               src="/images/profile.jpeg"
               alt="Alisha Anggranidi Salsabila"

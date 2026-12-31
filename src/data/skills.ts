@@ -39,6 +39,6 @@ export const achievements = [
   {
     title: 'Conference Presenter',
     organization: 'Breast Cancer AI Research',
-    description: 'Presented research findings on automated histopathology analysis.'
+    description: 'Presented research findings on breast cancer detection on mammogram images.'
   }
 ];

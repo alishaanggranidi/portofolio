@@ -23,7 +23,7 @@ export default function Header() {
     { name: "Skills", href: "/skills" },
     { name: "Education", href: "/education" },
     { name: "Experience", href: "/experience" },
-    { name: "Ask AI", href: "/ask-ai" },
+    { name: "Contact", href: "/contact" },
   ];
 
   return (
@@ -34,11 +34,10 @@ export default function Header() {
           : "bg-transparent py-5"
       }`}
     >
-      <div className="max-w-7xl mx-auto flex items-center justify-between px-6 md:px-16 lg:px-24">
+      <div className="flex items-center justify-between px-6 md:px-16 lg:px-24">
         {/* Logo */}
-        <Link to="/" className="text-3xl font-script text-ink hover:text-pink-accent transition-colors group">
-          alisha
-          <span className="text-pink-accent group-hover:animate-pulse">.</span>
+        <Link to="/" className="text-lg font-bold text-ink hover:text-pink-accent transition-colors group">
+          Alisha Anggranidi
         </Link>
 
         {/* Desktop Nav */}
@@ -50,7 +49,7 @@ export default function Header() {
                 key={link.name}
                 to={link.href}
                 className={`text-sm font-medium transition-all duration-200 relative group ${
-                  isActive ? "text-pink-accent" : "text-ink/70 hover:text-pink-accent"
+                  isActive ? "text-pink-accent" : "text-ink/80 hover:text-pink-accent"
                 }`}
               >
                 {link.name}
@@ -75,7 +74,8 @@ export default function Header() {
 
         {/* Mobile Button */}
         <button
-          className="md:hidden p-2 text-ink/70 hover:text-pink-accent transition-colors"
+          aria-label="Menu"
+          className="md:hidden p-2 text-ink/80 hover:text-pink-accent transition-colors"
           onClick={() => setIsOpen(!isOpen)}
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -93,12 +93,12 @@ export default function Header() {
             className="fixed inset-0 z-[60] bg-cream md:hidden flex flex-col"
           >
             <div className="flex items-center justify-between px-6 py-5 border-b border-pink-soft/10">
-              <Link to="/" onClick={() => setIsOpen(false)} className="text-3xl font-script text-ink">
-                alisha<span className="text-pink-accent">.</span>
+              <Link to="/" onClick={() => setIsOpen(false)} className="text-lg font-bold text-ink">
+                Alisha Anggranidi
               </Link>
               <button 
                 onClick={() => setIsOpen(false)}
-                className="p-2 text-ink/70 hover:text-pink-accent transition-colors"
+                className="p-2 text-ink/80 hover:text-pink-accent transition-colors"
               >
                 <X size={24} />
               </button>
@@ -117,8 +117,8 @@ export default function Header() {
                     <Link
                       to={link.href}
                       onClick={() => setIsOpen(false)}
-                      className={`text-4xl font-serif font-bold transition-colors ${
-                        isActive ? "text-pink-accent" : "text-ink/70"
+                      className={`text-4xl font-bold transition-colors ${
+                        isActive ? "text-pink-accent" : "text-ink/80"
                       }`}
                     >
                       {link.name}

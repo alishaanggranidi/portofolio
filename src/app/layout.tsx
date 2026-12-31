@@ -8,7 +8,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="bg-[#F8F4EF] text-[#2B2B2B] antialiased min-h-screen flex flex-col">
+    <div className="bg-[#FFFFFF] text-[#17171D] antialiased min-h-screen flex flex-col">
       <Header />
       <main className="flex-1 px-6 md:px-16 lg:px-24">
         {children}

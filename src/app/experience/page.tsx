@@ -1,241 +1,100 @@
-import { motion } from "motion/react";
-import { Briefcase, Calendar } from "lucide-react";
+type Entry = { title: string; org: string; period: string; points?: string[] };
+
+const work: Entry[] = [
+  {
+    title: "AI Engineer",
+    org: "PT Cemerlang Multimedia (Megavision)",
+    period: "Jun 2026 – Present",
+    points: [
+      "Audit data quality and validate query logic across multiple databases, then trace and fix discrepancies.",
+      "Resolve integration issues between AI tools, regional databases, and enterprise systems (Model Context Protocol), and support users with access and configuration.",
+      "Maintain AI governance frameworks so that prompts, schemas, and documentation stay accurate and in sync.",
+    ],
+  },
+  {
+    title: "AI Developer Intern",
+    org: "PT Infomedia Nusantara",
+    period: "Jul 2025 – Jan 2026",
+    points: [
+      "Developed chatbots and voicebots with the team, including prompt design and AI API integration.",
+      "Prepared managerial documents with the team, including an AI implementation framework and an AI maturity assessment across business units.",
+    ],
+  },
+  {
+    title: "Machine Learning Path Cohort",
+    org: "Coding Camp powered by DBS Foundation",
+    period: "Feb 2025 – Jul 2025",
+    points: [
+      "Completed training in supervised learning, model evaluation, and applied data analysis with Python.",
+      "Top 5 most interactive participant in the English ILT weekly consultation.",
+    ],
+  },
+  {
+    title: "Teaching Assistant and Tutor",
+    org: "Telkom University and HMIF",
+    period: "Sep 2023 – Jan 2025",
+    points: ["Taught problem-solving sessions, graded assignments, and gave feedback for Mathematical Logic and Discrete Mathematics."],
+  },
+];
+
+const leadership: Entry[] = [
+  {
+    title: "General Treasurer II",
+    org: "Aksara Jurnalistik Telkom University",
+    period: "Feb 2025 – Oct 2025",
+    points: ["Helped manage budgeting, financial records, and fund allocation, and coordinated accountability reports for activities."],
+  },
+  {
+    title: "Head of Division (Central Social Intelligence)",
+    org: "Aksara Jurnalistik Telkom University",
+    period: "Feb 2023 – Nov 2024",
+    points: ["Led the division, and led the planning and execution of the Podium magazine launch and public talk session (2024)."],
+  },
+  {
+    title: "Business and Entrepreneurship Staff, Division Secretary",
+    org: "HMIF Telkom University",
+    period: "May 2024 – Mar 2025",
+    points: ["Ran merchandise sales and business content, prepared plenary presentations, and managed reports and correspondence."],
+  },
+];
+
+const events: Entry[] = [
+  { title: "Liaison Officer and Division Secretary, FORTRAN", org: "Informatics orientation, HMIF", period: "Jul 2024 – Dec 2024" },
+  { title: "Event Planner, National Seminar on the Political Economy of Media", org: "Telkom University", period: "Sep 2023 – Oct 2023" },
+  { title: "Committee, Homecoming Roadshow", org: "UKM Samalowa Telkom University", period: "2023 and 2024" },
+  { title: "Social Media Content, CCI Media Management", org: "UKM reasoning in IT", period: "2023" },
+  { title: "Competitive programming: COMPFEST 16 and Mage X ITS", org: "Participant", period: "2024" },
+];
+
+function Section({ title, entries }: { title: string; entries: Entry[] }) {
+  return (
+    <section className="mb-16">
+      <h2 className="text-2xl md:text-3xl font-bold mb-2">{title}</h2>
+      {entries.map((entry) => (
+        <article key={entry.title} className="grid md:grid-cols-[190px_1fr] gap-x-8 gap-y-1 py-6 border-b border-pink-soft/50">
+          <p className="text-sm font-medium text-ink/65 md:pt-1">{entry.period}</p>
+          <div>
+            <h3 className="text-lg font-bold">{entry.title}</h3>
+            <p className="font-medium text-pink-accent">{entry.org}</p>
+            {entry.points && (
+              <ul className="mt-3 list-disc pl-5 space-y-1.5 text-ink/80 leading-relaxed marker:text-pink-accent">
+                {entry.points.map((point) => <li key={point}>{point}</li>)}
+              </ul>
+            )}
+          </div>
+        </article>
+      ))}
+    </section>
+  );
+}
 
 export default function ExperiencePage() {
-  const experiences = [
-    {
-      title: "AI Development (Automation AI Analytics) Internship",
-      company: "PT. Infomedia Nusantara",
-      period: "Jul 2025 – Dec 2025",
-      description: "Contributed to business oriented AI initiatives, focusing on workflow automation and AI integration. Supported analytics processes through API usage, prompt engineering, and structured automation design.",
-      tech: ["AI APIs", "Prompt Engineering", "Workflow Automation"]
-    },
-    {
-      title: "Machine Learning Path Cohort",
-      company: "Coding Camp powered by DBS Foundation",
-      period: "Feb 2025 – Jul 2025",
-      description: `- Completed structured training in machine learning, covering supervised learning, model evaluation, and applied data analysis using Python.
-      - Recognized as a Top 5 Most Interactive Participant in the English ILT Weekly Consultation.`,
-      tech: ["Machine Learning", "Data Science", "Python"]
-    },
-    {
-      title: "Assistant Lecturer",
-      company: "Telkom University",
-      period: "2023 - 2025",
-      description: "Assisting in teaching Discrete Mathematics and Mathematical Logic. Responsible for conducting tutorials sessions, supporting grading activities, and helping students strengthen analytical and problem solvung skills",
-      tech: ["Discrete Math", "Mathematical Logic", "Teaching"]
-    },
-    {
-      title: "Discrete Mathematics Tutor",
-      company: "HIMA IF Telkom University",
-      period: "2024 - 2025",
-      description: "Provided additional academic support sessions for students requiring reinforcement in discrete mathematics concepts, including logic, combinatorics, and graph theory.",
-      tech: ["Mathematics", "Tutoring"]
-    }
-  ];
-
   return (
-    <section className="py-24">
-      <div className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-20"
-        >
-          <h1 className="text-5xl md:text-7xl font-serif font-bold mb-6">
-            <span className="text-pink-accent italic">Experience</span>
-          </h1>
-          <p className="text-xl text-ink/60 max-w-2xl font-light">
-            A track record of building complex AI systems and scalable 
-            engineering solutions.
-          </p>
-        </motion.div>
-
-        <div className="space-y-12 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-pink-accent/20 before:via-pink-accent before:to-pink-accent/20">
-          {experiences.map((exp, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              viewport={{ once: true }}
-              className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group"
-            >
-              {/* Dot */}
-              <div className="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-pink-accent text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
-                <Briefcase size={16} />
-              </div>
-
-              {/* Card */}
-              <div className="w-[calc(100%-4rem)] md:w-[45%] p-8 rounded-3xl bg-white border border-pink-soft/10 shadow-sm hover:shadow-md transition-shadow">
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-pink-accent font-mono text-xs font-bold flex items-center gap-2">
-                    <Calendar size={12} />
-                    {exp.period}
-                  </span>
-                </div>
-                <h3 className="text-2xl font-serif font-bold mb-1 text-ink">{exp.title}</h3>
-                <p className="text-pink-accent/80 font-medium mb-4">{exp.company}</p>
-                <p className="text-ink/60 font-light leading-relaxed mb-6 whitespace-pre-line">
-                  {exp.description}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {exp.tech.map(t => (
-                    <span key={t} className="px-3 py-1 text-[10px] uppercase tracking-wider font-bold rounded-full bg-pink-soft/10 text-pink-accent">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Organization Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="mt-32 mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-serif font-bold mb-6">
-          <span className="text-pink-accent italic">Organizations</span>
-          </h2>
-          <p className="text-lg text-ink/60 max-w-2xl font-light">
-          </p>
-        </motion.div>
-
-        <div className="grid gap-6">
-          {[
-            {
-              title: "Head of Division",
-              org: "Aksara Jurnalistik Telkom University",
-              period: "2023 - 2025",
-              desc: "Held roles including Junior Journalist, Division Head (Central Social Intelligence), and Treasurer. Involved in editorial coordination and event organization."
-            },
-            {
-              title: "HIMA IF",
-              org: "Student Association of Informatics Engineering, Telkom University",
-              period: "2024 - 2025",
-              desc: "Business & Entrepreneurship Staff and Division Secretary. Managed merchandise programs, adminstrative coordination, and internal documentation."
-            },
-            {
-              title: "CCI Media Management",
-              org: "UKM reasoning in IT",
-              period: "2023",
-              desc: "Managed social media content."
-            }
-          ].map((org, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: idx * 0.1 }}
-              viewport={{ once: true }}
-              className="p-8 rounded-3xl bg-white border border-pink-soft/10 shadow-sm hover:shadow-md transition-all flex flex-col md:flex-row md:items-center justify-between gap-4"
-            >
-              <div>
-                <h3 className="text-xl font-serif font-bold text-ink">{org.title}</h3>
-                <p className="text-pink-accent font-medium text-sm">{org.org}</p>
-                <p className="mt-2 text-ink/60 text-sm font-light">{org.desc}</p>
-              </div>
-              <div className="shrink-0 px-4 py-1 rounded-full bg-cream text-ink/40 text-[10px] font-bold uppercase tracking-widest border border-pink-soft/10">
-                {org.period}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      {/* Selected Events */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6}}
-              viewport={{ once: true }}
-              className="mt-32 mb-12"
-            >
-              <h2 className="text-4xl md:text-5xl font-serif font-bold mb-6">
-                Selected <span className="text-pink-accent italic">Events</span>
-              </h2>
-              </motion.div>
-              <div className="grid gap-6 mb-20">
-                {[
-                  {
-                    title: "Chief Organizer - Launching Majalah Podium",
-                    period: "2024",
-                    desc: "Led the planning and execution of magazine launching event and public talk session."
-                  },
-                  {
-                    title: "Roadshow Samalowa",
-                    period: "2023 - 2024",
-                    desc: "Coordinated outreach and academic tryout sessions for prospective university students."
-                  },
-                  {
-                    title: "Fortran Informatics Orientation",
-                    period: "2024",
-                    desc: "Served as Liaison Officer and Division Secretary, supporting coordination and documentation."
-                  }
-                ].map((event, idx) => (
-                  <motion.div
-                    key={idx}
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, delay: idx * 0.1 }}
-                    viewport={{ once: true }}
-                    className="p-8 rounded-3xl bg-white border border-pink-soft/10 shadow-sm hover:shadow-md transition-all"
-                  >
-                    <div>
-                      <h3 className="text-xl font-serif font-bold text-ink">{event.title}</h3>
-                      <p className="mt-2 text-ink/60 text-sm font-light">{event.desc}</p>
-                    </div>
-                    <div className="mt-4 shrink-0 px-4 py-1 rounded-full bg-cream text-ink/40 text-[10px] font-bold uppercase tracking-widest border border-pink-soft/10 w-max">
-                      {event.period}
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-      {/* Competitions & Programs*/}
-      <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6}}
-              viewport={{ once: true }}
-              className="mb-12"
-            >
-              <h2 className="text-4xl md:text-5xl font-serif font-bold mb-6">
-                <span className="text-pink-accent italic">Competitions</span>
-              </h2>
-              </motion.div>
-              <div className="grid gap-6 mb-20">
-                {[
-                  {
-                    title: "Competitive Programming COMPFEST 16",
-                    period: "2024",
-                  },
-                  {
-                    title: "Competitive Programming Mage X ITS",
-                    period: "2024",
-                  }
-                ].map((comp, idx) => (
-                  <motion.div
-                    key={idx}
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, delay: idx * 0.1 }}
-                    viewport={{ once: true }}
-                    className="p-8 rounded-3xl bg-white border border-pink-soft/10 shadow-sm hover:shadow-md transition-all"
-                  >
-                    <div>
-                      <h3 className="text-xl font-serif font-bold text-ink">{comp.title}</h3>
-                    </div>
-                    <div className="mt-4 shrink-0 px-4 py-1 rounded-full bg-cream text-ink/40 text-[10px] font-bold uppercase tracking-widest border border-pink-soft/10 w-max">
-                      {comp.period}
-                    </div>
-                  </motion.div>
-                ))}
-              </div>  
-      </div>         
-    </section>
+    <div className="max-w-5xl mx-auto py-14 md:py-20">
+      <h1 className="text-4xl md:text-5xl font-bold mb-12">Experience</h1>
+      <Section title="Work" entries={work} />
+      <Section title="Leadership and organizations" entries={leadership} />
+      <Section title="Events and competitions" entries={events} />
+    </div>
   );
 }

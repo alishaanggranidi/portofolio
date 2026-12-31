@@ -1,17 +1,15 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:wght@400;500&family=Great+Vibes&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Playfair Display", serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --font-script: "Great Vibes", cursive;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
-  --color-cream: #F8F4EF;
-  --color-cream-dark: #EFE6DD;
-  --color-pink-accent: #D67BA8;
-  --color-pink-soft: #E8B4C8;
-  --color-ink: #2B2B2B;
+  --color-cream: #FFFFFF;
+  --color-cream-dark: #FBF4F8;
+  --color-pink-accent: #B83280;
+  --color-pink-soft: #E3B7CF;
+  --color-ink: #17171D;
 }
 
 html {
@@ -25,7 +23,7 @@ html {
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif;
+    @apply font-serif tracking-tight;
   }
 }
 

@@ -3,7 +3,7 @@ import { Github, Linkedin, Mail, Instagram} from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="mt-24 bg-[#EFE6DD] border-t border-[#E8B4C8]/40">
+    <footer className="mt-24 bg-[#FBF4F8] border-t border-[#E3B7CF]/40">
       <div className="px-6 md:px-16 lg:px-24 py-12 grid md:grid-cols-3 gap-8 text-sm">
 
         {/* Left */}
@@ -22,7 +22,6 @@ export default function Footer() {
           <ul className="space-y-2">
             <li><Link to="/">Home</Link></li>
             <li><Link to="/projects">Projects</Link></li>
-            <li><Link to="/ask-ai">Ask AI</Link></li>
             <li><Link to="/experience">Experience</Link></li>
             <li><Link to="/contact">Contact</Link></li>
           </ul>
@@ -35,27 +34,27 @@ export default function Footer() {
             <a
               href="https://github.com/alishaanggranidi"
               target="_blank"
-              className="hover:text-[#D67BA8]"
+              className="hover:text-[#B83280]"
             >
               <Github size={20} />
             </a>
             <a
               href="https://linkedin.com/in/alishaanggranidi"
               target="_blank"
-              className="hover:text-[#D67BA8]"
+              className="hover:text-[#B83280]"
             >
               <Linkedin size={20} />
             </a>
             <a
               href="mailto:anggranidi@gmail.com"
-              className="hover:text-[#D67BA8]"
+              className="hover:text-[#B83280]"
             >
               <Mail size={20} />
             </a>
             <a
               href="https://instagram.com/anggranidi"
               target="_blank"
-              className="hover:text-[#D67BA8]"
+              className="hover:text-[#B83280]"
             >
               <Instagram size={20} />
             </a>
@@ -63,7 +62,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="text-center text-xs text-gray-500 py-6 border-t border-[#E8B4C8]/30">
+      <div className="text-center text-xs text-gray-500 py-6 border-t border-[#E3B7CF]/30">
         © {new Date().getFullYear()} Designed & developed by Alisha with React and Tailwind CSS 
       </div>
     </footer>

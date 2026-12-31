@@ -1,15 +1,108 @@
 export type Project = {
   title: string;
   slug: string;
-  category: "AI Systems" | "Machine Learning" | "Data Engineering" | "Web Development" | "Automation";
+  category: "AI Systems" | "Machine Learning" | "Data Engineering" | "Web Development" | "Automation" | "Research";
   description: string;
   image: string;
   tech: string[];
   github?: string;
   demo?: string;
+  role?: string;
+  highlights?: string[];
 };
 
 export const projects: Project[] = [
+
+  // S2 / 2026
+  {
+    title: "Pharmacy Service Quality from Online Reviews",
+    slug: "pharmacy-service-quality",
+    category: "Research",
+    description:
+    "ICEB 2026 conference paper that measures pharmacy service quality in Indonesia from 27,484 cleaned reviews on Google Maps, Shopee, and Google Play, using aspect-based sentiment analysis across ten service attributes.",
+    role: "Co-author and presenter, with Arrief Chandra Setiawan (Universitas Airlangga)",
+    highlights: [
+      "Labelled 4,100 reviews on ten attributes and three sentiment classes.",
+      "Compared SVM, IndoBERTweet, and mDeBERTa-v3 to validate the labels; the best attribute micro F1 was 0.96 against single-annotator labels.",
+      "Found that medicine, staff, time, and price are the attributes to improve first.",
+      "Google Play has the highest reply rate (97.1%) but the lowest share of substantive replies (41.3%)."
+    ],
+    tech: [
+      "Python",
+      "IndoBERTweet",
+      "mDeBERTa-v3",
+      "SVM",
+      "Aspect-Based Sentiment Analysis"
+    ],
+    image: "/images/projects/pharmacy.svg",
+  },
+  {
+    title: "Student Dropout Prediction",
+    slug: "student-dropout-prediction",
+    category: "Machine Learning",
+    description:
+    "Explainable ensemble that predicts student dropout on the UCI dataset (4,424 students), evaluated without data leakage. Combines Random Forest, XGBoost, and LightGBM with PSO-weighted voting, and explains each prediction with SHAP and counterfactuals.",
+    role: "First author, with one co-author and a supervisor (ITS)",
+    highlights: [
+      "Showed that applying SMOTE before the train/test split inflates Macro-F1 from 0.71 to 0.84 on the same dataset.",
+      "Over 10 seeds, matched an XGBoost + SMOTE baseline on Macro-F1 (0.711 vs 0.712) with a small but significant AUC gain (0.895 vs 0.892, p = 0.0028).",
+      "Built SHAP explanations, DiCE counterfactuals, and a Streamlit dashboard prototype for advisors."
+    ],
+    tech: [
+      "Python",
+      "XGBoost",
+      "LightGBM",
+      "Borderline-SMOTE",
+      "PSO",
+      "SHAP",
+      "DiCE"
+    ],
+    image: "/images/projects/dropout.svg",
+  },
+  {
+    title: "Obfuscation-Resistant SMS Spam Detection",
+    slug: "sms-spam-detection",
+    category: "Machine Learning",
+    description:
+    "Lightweight SMS spam classifier that still works when messages are disguised with leetspeak, look-alike characters, or invisible spaces. Combines character n-gram TF-IDF, 20 metadata features, and a text sanitization step, served through a Streamlit app.",
+    role: "Main contributor, team of 4 (Master's coursework at ITS)",
+    highlights: [
+      "Compared 9 models and 3 baselines with nested 10-fold cross validation on 5,160 messages.",
+      "The selected linear SVM reached F1 0.956 and raised spam recall from 89.1% to 93.3% over the reference paper's method.",
+      "Under 18 simulated obfuscation conditions, F1 dropped by at most 0.80 points.",
+      "Trained and tested on each of 10 public SMS corpora, it beat both baselines on 8. Direct transfer to a different dataset without retraining still fails."
+    ],
+    tech: [
+      "Python",
+      "Scikit-learn",
+      "TF-IDF",
+      "LinearSVC",
+      "Streamlit"
+    ],
+    github: "https://github.com/alishaanggranidi/final_project_sms_streamlit",
+    demo: "https://deteksi-spam-sms-klp2.streamlit.app/",
+    image: "/images/projects/sms.svg",
+  },
+  {
+    title: "Explainable AI for Software Defect Prediction: A Systematic Review",
+    slug: "xai-defect-prediction-review",
+    category: "Research",
+    description:
+    "Systematic literature review of how explainable AI is used in software defect prediction, and how well the explanations themselves are evaluated. Covers 268 primary studies selected from 455 records.",
+    role: "Co-author, team of 4 (Master's coursework at ITS)",
+    highlights: [
+      "Screened records from a database search plus backward and forward snowballing, then scored all 268 studies on five quality criteria.",
+      "SHAP (45 studies) and LIME (37) are the most used techniques.",
+      "Explanation quality is rarely evaluated separately from predictive performance, and evidence of usefulness to testers is still limited."
+    ],
+    tech: [
+      "Systematic Literature Review",
+      "PRISMA",
+      "Snowballing",
+      "Explainable AI"
+    ],
+    image: "/images/projects/slr.svg",
+  },
 
   // 1
   {
@@ -17,7 +110,7 @@ export const projects: Project[] = [
     slug: "agentic-rag-chatbot",
     category: "AI Systems",
     description:
-    "Multi agent RAG prototype integrating semantic retrieval, structured function calling, and basic personalization. Designed to evaluate response grouding, out of scope detection, and consistency using retrieval pipelines and monitoring tools.",
+    "Multi agent RAG prototype integrating semantic retrieval, structured function calling, and basic personalization. Designed to evaluate response grounding, out of scope detection, and consistency using retrieval pipelines and monitoring tools.",
     tech: [
       "Python",
       "Pinecone",
@@ -35,7 +128,7 @@ export const projects: Project[] = [
     slug: "breast-cancer-detection",
     category: "Machine Learning",
     description:
-    " Computer aided diagnosis model for breast cancer detection using EfficientNetV2 B0 on FFDM data. Implemented patient level Group K Fold cross validation to reduce data leakage and ensure reliable generalization across cases.",
+    "Undergraduate thesis: computer aided diagnosis research on mammograms (INbreast, 410 images from 108 patients) using EfficientNetV2 B0. Used patient level Group K Fold cross validation so that images from one patient never appear in both training and test data.",
     tech: [
       "Python",
       "TensorFlow / Keras",
@@ -45,7 +138,7 @@ export const projects: Project[] = [
       "Seaborn"
     ],
     github: "https://github.com/alishaanggranidi/ta",
-    image: "/images/projects/breastcancer.png",
+    image: "/images/projects/breastcancer.svg",
   },
 
   // 3
@@ -54,7 +147,7 @@ export const projects: Project[] = [
     slug: "emolog",
     category: "AI Systems",
     description:
-      "AI based journaling application that classifies user mood from text entries using transformer models. Built with a full stack architecture integrating React, backend services, and a structured NLP pipeline for text preprocessing and inference ",
+      "AI based journaling application that classifies user mood from text entries using transformer models. Built with a full stack architecture integrating React, backend services, and a structured NLP pipeline for text preprocessing and inference.",
     tech: [
       "React.js",
       "Next.js",
@@ -75,7 +168,7 @@ export const projects: Project[] = [
     slug: "ai-implementation-framework",
     category: "AI Systems",
     description:
-    " Internship research project focused on documenting structured AI development workflows within an enterprise setting. Contibuted to experimentation tracking, development process analysis, and internal technical reporting.",
+    "Internship research project focused on documenting structured AI development workflows within an enterprise setting. Contributed to experimentation tracking, development process analysis, and internal technical reporting.",
     tech: [
       "AI Workflow Research",
       "Experiment Documentation",
@@ -90,7 +183,7 @@ export const projects: Project[] = [
     slug: "ai-maturity-assessment",
     category: "Data Engineering",
     description:
-    " Conducted AI maturity assessment across business units using a structured evaluation framework. Processed survey data, analyzed scoring dimensions, and prepared documentation to support internal strategic planning.",
+    "Conducted AI maturity assessment across business units using a structured evaluation framework. Processed survey data, analyzed scoring dimensions, and prepared documentation to support internal strategic planning.",
     tech: [
       "Google Forms",
       "Spreadsheets",
@@ -106,7 +199,7 @@ export const projects: Project[] = [
     slug: "etl-pipeline",
     category: "Data Engineering",
     description:
-    "Automated ETL pipeline that scraped structured data from multiple web pages, performed cleaning and transformation, and stored outputs in CSV, Google Sheets, and PostgreSQL for furter analysis.",
+    "Automated ETL pipeline that scraped structured data from multiple web pages, performed cleaning and transformation, and stored outputs in CSV, Google Sheets, and PostgreSQL for further analysis.",
     tech: [
       "Python",
       "BeautifulSoup",
@@ -158,7 +251,7 @@ export const projects: Project[] = [
     slug: "waste-classification-cnn",
     category: "Machine Learning",
     description:
-    "Convolutional neural network modoel for classifying waste images into predefined categories. Trained and exported into multiple deployment formats including SavedModel, TFLite, and TensorFlow.js.",
+    "Convolutional neural network model for classifying waste images into predefined categories. Trained and exported into multiple deployment formats including SavedModel, TFLite, and TensorFlow.js.",
     tech: [
       "Python",
       "TensorFlow / Keras",
